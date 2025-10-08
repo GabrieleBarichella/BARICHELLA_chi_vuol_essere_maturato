@@ -8,3 +8,5 @@ Incorporando avanzate caratteristiche aerodinamiche e tecnologie di stabilità a
 Originariamente venduta a circa 1,5 milioni di dollari, la Mercedes CLR GTR è considerata una delle auto da corsa più esclusive e prestigiose mai prodotte. 💰
 
 La sua produzione limitata di sole cinque unità ne aumenta la rarità, rendendola molto ricercata dagli appassionati di corse e dai collezionisti di tutto il mondo. 🌎
+
+#ChiVuolEssereFucilato

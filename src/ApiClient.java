@@ -1,3 +1,4 @@
+import com.google.gson.Gson;
 import java.io.IOException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -7,8 +8,8 @@ public class ApiClient {
     private final HttpClient client = HttpClient.newHttpClient();
 
     public String fetchQuestions(int amount, String difficulty, String type) {
-        //https://opentdb.com/api.php?amount=5&difficulty=easy&type=multiple
-        String url = "https://opentdb.com/api.php?amount=" + amount + "&difficulty=" + difficulty + "&type=" + type;
+        //String url = "https://opentdb.com/api.php?amount=" + amount + "&difficulty=" + difficulty + "&type=" + type;
+        String url = "https://opentdb.com/api.php?amount=" + amount + "&category=31&difficulty=" + difficulty + "&type=" + type;
 
         HttpRequest request = HttpRequest.newBuilder()
                 .header("Content-Type", "application/json")
@@ -20,6 +21,17 @@ public class ApiClient {
         try{ response = client.send(request, HttpResponse.BodyHandlers.ofString()); }
         catch (IOException | InterruptedException e) { return "Error:" +  e.getMessage(); }
 
-        return response.body();
+        Gson gson = new Gson();
+        ApiResponse apiResponse = gson.fromJson(response.body(), ApiResponse.class);
+
+        if(apiResponse.response_code != 0) {
+            System.out.println("Error: " + apiResponse.response_code);
+            return "";
+        }
+
+        for (ApiQuestions question : apiResponse.results)
+            System.out.println(question.question);
+
+        return "";
     }
 }
