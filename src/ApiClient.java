@@ -3,6 +3,7 @@ import java.io.IOException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import org.jsoup.Jsoup;
 
 public class ApiClient {
     private final HttpClient client = HttpClient.newHttpClient();
@@ -29,9 +30,10 @@ public class ApiClient {
             return "";
         }
 
+        StringBuilder questions = new StringBuilder();
         for (ApiQuestions question : apiResponse.results)
-            System.out.println(question.question);
+            questions.append(Jsoup.parse(question.question).text()).append("§");
 
-        return "";
+        return questions.toString();
     }
 }
